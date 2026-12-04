@@ -1,0 +1,34 @@
+# Reproduce the verification
+
+Run from the repository root using Python 3.12.
+
+```sh
+python -m pip install -r verification/requirements.txt
+OPENBLAS_NUM_THREADS=1 python verification/verify.py --output verification/results.json
+```
+
+The script exits with an error if a check fails. Without `--output`, it prints the JSON report. The seed, full numerical results and package versions are recorded in [results.json](results.json). All scores are probabilities or rates per input signal using natural logarithms.
+
+## Finite receivers
+
+For 360 cases the script builds the two invariant density matrices in the binary word and clock charge basis. It diagonalizes their difference and compares the equal-prior error to the charge-sector secular formula. The largest residual was $4.86\times10^{-16}$. The same cases test the upper and lower bounds from the zero-rejection sector projector, including sparse clock profiles and both signs of the bias.
+
+The script checks 60 product-clock examples by convolving the two independent charge distributions and comparing the joint projector with separate block acceptance. It also compares the single-copy sine weights with the top eigenvector of the path matrix. The 52 finite sine errors agree with the closed form to $1.67\times10^{-16}$. The script checks the exact no-clock projection formula separately.
+
+## Rate frontier
+
+The numerical Bellman operator uses a common lattice for the clock position and both binomial types. It masks transitions that leave the clock interval, takes the inner minimum over the feasible type and then the outer maximum. The reported residual is the infinity norm of one further application of the operator. The contraction controls iteration error on that lattice.
+
+For three finite instances, the script checks the method-of-types envelope for 18 strictly positive profiles. It also uses SLSQP with an analytic gradient for five finite quadratic-over-linear instances. Each SLSQP run starts from the associated Bellman-rate profile. Its reported score is a feasible finite-block score obtained by direct evaluation after optimization.
+
+The table shows Bellman grid estimates $`C_\infty-\min r`$ for $`p=1/4`$, where $`C_\infty=-\log(5/8)\approx0.470004`$. The signal bias and tilted bias both lie on all three grids used here.
+
+| Span per signal | Grid spacing 1/20 | Grid spacing 1/40 | Grid spacing 1/80 |
+| --- | ---: | ---: | ---: |
+| 0.25 | 0.431158 | 0.430670 | 0.431352 |
+| 0.50 | 0.458542 | 0.458570 | 0.458525 |
+| 1.00 | 0.468891 | 0.468877 | 0.468889 |
+| 1.50 | 0.469892 | 0.469893 | 0.469892 |
+| 2.00 | 0.469992 | 0.469992 | 0.469993 |
+
+The large-span examples in the JSON show deficits of about $1.13\times10^{-3}$, $1.12\times10^{-5}$, $1.08\times10^{-7}$, and $1.07\times10^{-9}$ at integer ratios 1 through 4 on the grid of spacing 1/40. The corresponding unit-span decreases in log deficit range from 4.607 to 4.642, near the analytic large-span slope 4.621. The iteration residual bounds the accuracy of each discrete fixed point. The continuum limit has a separate analytic justification.
