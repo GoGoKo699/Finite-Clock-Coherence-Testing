@@ -14,7 +14,7 @@ In total charge 1, the coherent hypothesis prepares
 \lvert v_1\rangle=\frac{\sqrt 3}{2}\lvert 0,1\rangle+\frac12\lvert 1,0\rangle .
 ```
 
-The dephased hypothesis instead prepares the mixture with probabilities $`3/4`$ and $`1/4`$ in the same order. The receiver may project onto $`\lvert v_1\rangle`$ because the two basis states have the same total charge. In the outer sectors, both hypotheses give the same one-dimensional state.
+The dephased hypothesis gives the mixture with probabilities $`3/4`$ and $`1/4`$ in the same order. Both basis states have the same total charge. Within their span, the receiver can reverse the two-level rotation that prepares $`\lvert v_1\rangle`$ from $`\lvert 0,1\rangle`$, then detect $`\lvert 0,1\rangle`$. In the outer sectors, both hypotheses give the same one-dimensional state.
 
 ## Score the projection test
 

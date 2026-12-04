@@ -42,4 +42,4 @@ Concavity gives continuity for $\lambda\gt 0$. At zero, keep the all-zero signal
 F(n,L)\ge \frac{(1-p)^{2n}}{\Pr(K\le L)}.
 ```
 
-For $0\le\lambda\lt p$, the binomial lower-tail bound gives $C(\lambda)\le -2\log(1-p)-D(\lambda\|p)$. Its limit as $\lambda\downarrow0$ is $C(0)$, which proves right-continuity. Monotonicity and continuity now extend the limit formula to any integer sequence with $L_n/n\to\lambda\lt \infty$. If $L_n/n\to\infty$, monotonicity gives a limiting lower bound of $C(\lambda)$ for every finite $\lambda$. The unrestricted upper bound then gives a limit of $C_\infty$.
+For $0\le\lambda\lt p$, the binomial lower-tail bound gives $`C(\lambda)\le -2\log(1-p)-D(\lambda\|p)`$. Its limit as $\lambda\downarrow0$ is $C(0)$, which proves right-continuity. Monotonicity and continuity now extend the limit formula to any integer sequence with $L_n/n\to\lambda\lt \infty$. If $L_n/n\to\infty$, monotonicity gives a limiting lower bound of $C(\lambda)$ for every finite $\lambda$. The unrestricted upper bound then gives a limit of $C_\infty$.

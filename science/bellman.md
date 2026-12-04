@@ -6,7 +6,7 @@ For $0\lt p\lt 1/2$, set
 z=(1-p)^2+p^2,\qquad p_2=\frac{p^2}{z},\qquad \Delta=p-p_2\gt 0.
 ```
 
-The probability $p_2$ comes from squaring the probability of each signal word and normalizing over all words. Write $D_1(x)=D(x\|p)$ and $D_2(x)=D(x\|p_2)$ for the binary relative entropies in natural logarithms, with the usual continuous values at $x=0,1$.
+The probability $p_2$ comes from squaring the probability of each signal word and normalizing over all words. Write $`D_1(x)=D(x\|p)`$ and $`D_2(x)=D(x\|p_2)`$ for the binary relative entropies in natural logarithms, with the usual continuous values at $x=0,1$.
 
 ## Contraction formula
 
@@ -22,7 +22,7 @@ The variable $j$ is the clock charge per signal. At given $j,k$, the total charg
 C(\lambda)=C_\infty-d(\lambda),\qquad C_\infty=-\log z,\qquad d(\lambda)=\min_{0\le j\le\lambda}r_\lambda(j).
 ```
 
-Iteration of $T_\lambda$ from zero converges to $r_\lambda$. More generally, the supremum-norm error at any iterate $r$ is at most $2\|T_\lambda r-r\|_\infty$. The same error bound holds on a finite grid. A grid iteration takes $O((L+1)(n+1))$ scalar operations by computing the inner minimum once per total charge and reusing it in the outer maximum.
+Iteration of $T_\lambda$ from zero converges to $r_\lambda$. More generally, the supremum-norm error at any iterate $r$ is at most $`2\|T_\lambda r-r\|_\infty`$. The same error bound holds on a finite grid. A grid iteration takes $O((L+1)(n+1))$ scalar operations by computing the inner minimum once per total charge and reusing it in the outer maximum.
 
 ### Reduction from sector testing
 
@@ -50,7 +50,15 @@ The binomial type bounds place each $b_{i,n}(k)$ between $e^{-nD_i(k/n)}/(n+1)$ 
 \left|\frac1n\log\frac{E_{n,L}(w)}{z^n}-H_{n,L}(u)\right|\le\frac{\log[(L+1)(n+1)^2]}{n}.
 ```
 
-The grid operator $T_{n,L}$ splits the variables in $H_{n,L}$ in the same order as $T_\lambda$. Explicitly, $2[T_{n,L}u]_j=\max_{0\le k\le n}[B_{j+k}(u)-D_2(k/n)]$. Let $r^*_{n,L}$ be its unique fixed point. The optimization over $u$ has a closed expression because adding a constant $a$ to $u$ adds $a/2$ to $T_{n,L}u$. With $\min_j u_j=0$, the inequality $H_{n,L}(u)\le d$ is equivalent to $g\ge T_{n,L}g$ for $g=u+d$. Monotone iteration from $g$ yields $g\ge r^*_{n,L}$, which implies $d=\min_j g_j\ge\min_j r^*_{n,L,j}$. Conversely, $u=r^*_{n,L}-\min_j r^*_{n,L,j}$ attains $H_{n,L}(u)=\min_j r^*_{n,L,j}$. It follows that
+The grid operator $T_{n,L}$ splits the variables in $H_{n,L}$ in the same order as $T_\lambda$. Its equation is
+
+```math
+2[T_{n,L}u]_j=\max_{0\le k\le n}[B_{j+k}(u)-D_2(k/n)].
+```
+
+Let $`r^*_{n,L}`$ be its unique fixed point. Adding a constant $a$ to $u$ adds $a/2$ to $T_{n,L}u$. With $\min_j u_j=0$, the inequality $H_{n,L}(u)\le d$ is equivalent to $g\ge T_{n,L}g$ for $g=u+d$.
+
+Monotone iteration from $g$ yields $`g\ge r^*_{n,L}`$, which implies $`d=\min_j g_j\ge\min_j r^*_{n,L,j}`$. Conversely, $`u=r^*_{n,L}-\min_j r^*_{n,L,j}`$ attains $`H_{n,L}(u)=\min_j r^*_{n,L,j}`$. It follows that
 
 ```math
 \left|\frac1n\log\frac{F(n,L)}{z^n}-\min_j r^*_{n,L,j}\right|\le\frac{\log[(L+1)(n+1)^2]}{n}.

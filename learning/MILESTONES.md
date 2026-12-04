@@ -192,11 +192,11 @@ The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook material used al
 
 **Central question.** What is the cost of using a simpler allowed measurement?
 
-**Understanding target.** Project onto the coherent vector in each sector and interpret the false positive as the collision probability of two independent conditional words.
+**Understanding target.** Project onto the coherent vector in each sector and interpret the false positive as the collision probability of two independent conditional words. Understand how reversing a charge-preserving preparation implements the projector.
 
 **Dependencies and story role.** Uses M10 and M14–M15 to obtain a receiver with the same exponent and zero coherent rejection.
 
-**Conceptual connection.** A practical distinction between two finite measurements disappears in the exponent by the factor-of-two comparison.
+**Conceptual connection.** The factor-of-two comparison gives both receivers the same exponent even when their exact finite errors differ.
 
 **Source pointers.** [Watrous bridge](WATROUS_BRIDGE.md) · [Finite receiver](../science/receiver.md)
 

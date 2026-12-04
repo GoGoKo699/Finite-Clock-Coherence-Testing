@@ -4,18 +4,18 @@
 
 ## Scientific account
 
-- [Overview](science/README.md): exact statements and proof reading order.
-- [Model](science/model.md): hypotheses, shared phase, priors, admissible operations, clock resource.
-- [Exact receiver and finite error](science/receiver.md): conditional diagonal/pure states, secular equation, projection, one-copy clock, and compilation.
-- [Threshold](science/threshold.md): sublinear and superlinear clocks, and elementary strict converse at fixed linear clock span.
-- [Linear-span frontier](science/frontier.md): finite-span convex program and limiting exponent.
-- [Bellman formula](science/bellman.md): fixed point, grid limit, and sharp large-span deficit.
-- [Related work](references/RELATED_WORK.md): what earlier work establishes and the contribution here.
+- [Overview](science/README.md) — exact statements and proof reading order.
+- [Model](science/model.md) — hypotheses, shared phase, priors, admissible operations, clock resource.
+- [Exact receiver and finite error](science/receiver.md) — conditional diagonal/pure states, secular equation, projection, one-copy clock, and compilation.
+- [Threshold](science/threshold.md) — sublinear and superlinear clocks, and elementary strict converse at fixed linear clock span.
+- [Linear-span frontier](science/frontier.md) — finite-span convex program and limiting exponent.
+- [Bellman formula](science/bellman.md) — fixed point, grid limit, and sharp large-span deficit.
+- [Related work](references/RELATED_WORK.md) — what earlier work establishes and the contribution here.
 
 ## Learning and reproducibility
 
-- [Learning](learning/README.md): routes using Watrous's textbook.
-- [Source bridge](learning/WATROUS_BRIDGE.md): discrimination and fidelity tools connected to the sectors.
-- [Milestone map](learning/MILESTONES.md): 30 background and narrative milestones.
-- [Worked example](learning/WORKED_EXAMPLE.md): finite sector calculation.
-- [Verification](verification/README.md): executable checks, dependencies, and their scope.
+- [Learning](learning/README.md) — routes using Watrous's textbook.
+- [Source bridge](learning/WATROUS_BRIDGE.md) — discrimination and fidelity tools connected to the sectors.
+- [Milestone map](learning/MILESTONES.md) — 30 background and narrative milestones.
+- [Worked example](learning/WORKED_EXAMPLE.md) — finite sector calculation.
+- [Verification](verification/README.md) — executable checks, dependencies, and their scope.

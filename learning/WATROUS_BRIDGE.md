@@ -14,7 +14,7 @@ Watrous writes the prior probability as $`\lambda`$. In this project the priors 
 
 The step that selects these state pairs comes from the physical model. A matrix element between charges $`s`$ and $`s'`$ picks up the factor $`e^{i\theta(s-s')}`$ under a common phase rotation. Averaging over one period removes it unless the charges agree. Every allowed measurement already commutes with total charge, so its statistics agree before and after this averaging. A clock of charge $`j`$ lets signal strings of weight $`k`$ share a sector whenever $`k+j=s`$.
 
-Let $`d_x`$ be the probability for signal word $`x`$ conditional on sector $`s`$. Under the coherent label the word has amplitude $`\sqrt{d_x}`$ in a suitable basis. Under the dephased label its probability is still $`d_x`$, and $`D_s`$ is diagonal in that basis. The Holevo–Helstrom theorem gives the conditional Bayes error
+Let $`d_{s,k}`$ be the conditional probability of one signal word of weight $`k`$ given sector $`s`$. Under the coherent label the word has amplitude $`\sqrt{d_{s,k}}`$ in the aligned phase convention. Under the dephased label its probability is still $`d_{s,k}`$, and $`D_s`$ is diagonal in that basis. The Holevo–Helstrom theorem gives the conditional Bayes error
 
 ```math
 e_s=\frac12\left(1-\frac12
@@ -25,7 +25,7 @@ Here $`\lVert A\rVert_1`$ is the sum of the singular values. The extra factor of
 
 ## Relate fidelity to the error exponent
 
-Watrous uses root fidelity $`F`$. Its square in sector $`s`$ is the collision probability $`c_s=\sum_x d_x^2`$, which is the chance that two independent words drawn from the same conditional law agree. The coherent-vector projection accepts the coherent label with certainty and accepts the dephased label with probability $`c_s`$. Applying the upper bound on trace distance from Theorem 3.33 gives
+Watrous uses root fidelity $`F`$. Its square in sector $`s`$ is the collision probability $`c_s=\sum_k b_kd_{s,k}^2`$, where $`b_k=\binom{n}{k}`$ counts the words of weight $`k`$. This is the chance that two independent words drawn from the same conditional law agree. The coherent-vector projection accepts the coherent label with certainty and accepts the dephased label with probability $`c_s`$. Applying the upper bound on trace distance from Theorem 3.33 gives
 
 ```math
 e_s\ \ge\ \frac{1-\sqrt{1-c_s}}2\ \ge\ \frac{c_s}{4}.
