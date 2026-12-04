@@ -1,0 +1,36 @@
+# From quantum state discrimination to the finite-clock receiver
+
+John Watrous, *The Theory of Quantum Information*, Cambridge University Press, 2018. The author's freely readable manuscript supplies the relevant parts of Chapter 3. [Author's book page](https://jhwatrous.github.io/books-and-courses.html#the-theory-of-quantum-information) · [Chapter 3 manuscript](https://jhwatrous.github.io/TQI.3.pdf)
+
+| Read in Watrous | Use in this project |
+| --- | --- |
+| [§3.1.1, Theorem 3.4, p. 128](https://jhwatrous.github.io/TQI.3.pdf#page=5) | Obtain the minimum binary error from the trace norm and the attaining projective measurement from the sign of the state difference. |
+| [§3.2.1, Proposition 3.13, p. 142](https://jhwatrous.github.io/TQI.3.pdf#page=19) | Express the squared fidelity of a pure state against a mixed state as its acceptance probability in a projection onto the pure vector. |
+| [§3.2.3, Theorem 3.33, p. 161](https://jhwatrous.github.io/TQI.3.pdf#page=38) | Compare that acceptance probability with the optimal binary error and identify the exponential rate. |
+
+## Apply the binary test inside a charge sector
+
+Watrous writes the prior probability as $`\lambda`$. In this project the priors are equal and $`\lambda`$ denotes the limiting ratio of clock span to signal count. The book's density operators become the normalized pair $`\lvert v_s\rangle\langle v_s\rvert`$ and $`D_s`$ at a given total charge $`s`$, with $`q_s`$ the common probability of that sector. Reading the charge leaves the prior odds at one to one.
+
+The step that selects these state pairs comes from the physical model. A matrix element between charges $`s`$ and $`s'`$ picks up the factor $`e^{i\theta(s-s')}`$ under a common phase rotation. Averaging over one period removes it unless the charges agree. Every allowed measurement already commutes with total charge, so its statistics agree before and after this averaging. A clock of charge $`j`$ lets signal strings of weight $`k`$ share a sector whenever $`k+j=s`$.
+
+Let $`d_x`$ be the probability for signal word $`x`$ conditional on sector $`s`$. Under the coherent label the word has amplitude $`\sqrt{d_x}`$ in a suitable basis. Under the dephased label its probability is still $`d_x`$, and $`D_s`$ is diagonal in that basis. The Holevo–Helstrom theorem gives the conditional Bayes error
+
+```math
+e_s=\frac12\left(1-\frac12
+\bigl\lVert \lvert v_s\rangle\langle v_s\rvert-D_s\bigr\rVert_1\right).
+```
+
+Here $`\lVert A\rVert_1`$ is the sum of the singular values. The extra factor of one half makes it a trace distance. Both the exact sign projector and the simpler projector onto $`\lvert v_s\rangle`$ act within the sector, so both are allowed by the charge restriction. [Charge model](../science/model.md) · [Finite receiver](../science/receiver.md)
+
+## Relate fidelity to the error exponent
+
+Watrous uses root fidelity $`F`$. Its square in sector $`s`$ is the collision probability $`c_s=\sum_x d_x^2`$, which is the chance that two independent words drawn from the same conditional law agree. The coherent-vector projection accepts the coherent label with certainty and accepts the dephased label with probability $`c_s`$. Applying the upper bound on trace distance from Theorem 3.33 gives
+
+```math
+e_s\ \ge\ \frac{1-\sqrt{1-c_s}}2\ \ge\ \frac{c_s}{4}.
+```
+
+The projection itself achieves $`c_s/2`$ under equal priors. Average with weights $`q_s`$ to sandwich optimal error between $`E_{n,L}(w)/4`$ and $`E_{n,L}(w)/2`$, where $`E_{n,L}(w)=\sum_s q_s c_s`$. On the scale $`-\log(\mathrm{error})/n`$, the constants contribute terms that vanish as the number of signals grows.
+
+After this reduction, the problem is to choose the clock charge probabilities. The block decomposition, clock optimization and span threshold require the model's binomial sector weights, a converse uniform over clock profiles, and a broad clock construction. [Worked example](WORKED_EXAMPLE.md) · [Span threshold](../science/threshold.md) · [Finite-ratio frontier](../science/frontier.md)

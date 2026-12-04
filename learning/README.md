@@ -1,0 +1,12 @@
+# Learn the finite-clock coherence test
+
+Imagine receiving several two-level systems. They were either prepared with a common phase or dephased independently. A count of the excited systems has the same distribution in both cases, but interference between strings with the same excitation count can distinguish them. A finite clock lets more strings interfere by supplying the charge difference.
+
+| Start here | What you will learn |
+| --- | --- |
+| [One signal and one clock](WORKED_EXAMPLE.md) | Calculate the outcome probabilities of a charge-preserving test by hand. |
+| [Watrous bridge](WATROUS_BRIDGE.md) | Apply binary state discrimination and pure-state fidelity inside charge sectors. |
+| [Thirty milestones](MILESTONES.md) | Follow the argument from preparation and readout to the sharp clock-span threshold. |
+| [Scientific account](../science/README.md) | Read the exact finite receiver, the asymptotic theorem and its proofs. |
+
+The [threshold proof](../science/threshold.md) explains why a fixed multiple of the signal count leaves a strict gap for biased signals. The [frontier](../science/frontier.md) and [Bellman characterization](../science/bellman.md) determine how that gap depends on the multiple.

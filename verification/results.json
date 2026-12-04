@@ -1,0 +1,234 @@
+{
+  "seed": 182051,
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "finite_receivers": {
+    "finite_cases": 360,
+    "max_dense_secular_residual": 4.85722573273506e-16,
+    "min_projection_lower_slack": 0.014322916666666635,
+    "min_projection_upper_slack": -1.3877787807814457e-17,
+    "no_clock_baseline_cases": 30
+  },
+  "product_clocks": {
+    "cases": 60,
+    "largest_positive_violation": 0.0
+  },
+  "one_copy": {
+    "sine_cases": 52,
+    "sampled_comparisons": 624,
+    "max_formula_residual": 1.6653345369377348e-16,
+    "largest_positive_sample_improvement": 0.0
+  },
+  "bellman_envelope": [
+    {
+      "p": 0.21,
+      "n": 12,
+      "span": 4,
+      "profiles": 6,
+      "iterations": 42,
+      "fixed_point_residual": 1.9040324872321435e-14,
+      "max_envelope_difference": 0.07235576362088722,
+      "theoretical_envelope": 0.5616113856130979
+    },
+    {
+      "p": 0.31,
+      "n": 16,
+      "span": 11,
+      "profiles": 6,
+      "iterations": 42,
+      "fixed_point_residual": 2.1288526497187377e-14,
+      "max_envelope_difference": 0.04983380789543572,
+      "theoretical_envelope": 0.509458333618777
+    },
+    {
+      "p": 0.42,
+      "n": 24,
+      "span": 24,
+      "profiles": 6,
+      "iterations": 42,
+      "fixed_point_residual": 1.4002687898084787e-14,
+      "max_envelope_difference": 0.0501300730495475,
+      "theoretical_envelope": 0.40235947810852507
+    }
+  ],
+  "frontier": [
+    {
+      "p": 0.25,
+      "span_per_copy": 0.25,
+      "n": 20,
+      "span": 5,
+      "bellman_deficit": 0.03884568236407007,
+      "bellman_rate": 0.43115794688166553,
+      "fixed_point_residual": 2.0733414984874798e-14,
+      "bellman_profile_finite_rate": 0.3733826402727646,
+      "slsqp_finite_rate": 0.37522605364023576
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 0.25,
+      "n": 40,
+      "span": 10,
+      "bellman_deficit": 0.03933375645082199,
+      "bellman_rate": 0.4306698727949136,
+      "fixed_point_residual": 2.0733414984874798e-14
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 0.25,
+      "n": 80,
+      "span": 20,
+      "bellman_deficit": 0.03865160113888449,
+      "bellman_rate": 0.4313520281068511,
+      "fixed_point_residual": 2.0733414984874798e-14
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 0.5,
+      "n": 20,
+      "span": 10,
+      "bellman_deficit": 0.011461947252790173,
+      "bellman_rate": 0.4585416819929454,
+      "fixed_point_residual": 2.0733414984874798e-14,
+      "bellman_profile_finite_rate": 0.4120346893806636,
+      "slsqp_finite_rate": 0.4142968114710729
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 0.5,
+      "n": 40,
+      "span": 20,
+      "bellman_deficit": 0.011433584960791155,
+      "bellman_rate": 0.4585700442849444,
+      "fixed_point_residual": 2.0733414984874798e-14
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 0.5,
+      "n": 80,
+      "span": 40,
+      "bellman_deficit": 0.011478740257052086,
+      "bellman_rate": 0.4585248889886835,
+      "fixed_point_residual": 2.0733414984874798e-14
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 1.0,
+      "n": 20,
+      "span": 20,
+      "bellman_deficit": 0.0011130212961327987,
+      "bellman_rate": 0.4688906079496028,
+      "fixed_point_residual": 2.0733414984874798e-14,
+      "bellman_profile_finite_rate": 0.44007685392262114,
+      "slsqp_finite_rate": 0.4444727687217297
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 1.0,
+      "n": 40,
+      "span": 40,
+      "bellman_deficit": 0.0011270451850194652,
+      "bellman_rate": 0.4688765840607161,
+      "fixed_point_residual": 2.0733414984874798e-14
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 1.0,
+      "n": 80,
+      "span": 80,
+      "bellman_deficit": 0.0011149108483530228,
+      "bellman_rate": 0.46888871839738255,
+      "fixed_point_residual": 2.0733414984874798e-14
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 1.5,
+      "n": 20,
+      "span": 30,
+      "bellman_deficit": 0.00011177568288964305,
+      "bellman_rate": 0.4698918535628459,
+      "fixed_point_residual": 2.0733414984874798e-14,
+      "bellman_profile_finite_rate": 0.4502322406185734,
+      "slsqp_finite_rate": 0.4555985120965354
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 1.5,
+      "n": 40,
+      "span": 60,
+      "bellman_deficit": 0.00011022987128236691,
+      "bellman_rate": 0.46989339937445324,
+      "fixed_point_residual": 2.0733414984874798e-14
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 1.5,
+      "n": 80,
+      "span": 120,
+      "bellman_deficit": 0.00011118144903788327,
+      "bellman_rate": 0.4698924477966977,
+      "fixed_point_residual": 2.0733414984874798e-14
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 2.0,
+      "n": 20,
+      "span": 40,
+      "bellman_deficit": 1.1193307822638264e-05,
+      "bellman_rate": 0.46999243593791296,
+      "fixed_point_residual": 2.0733414984874798e-14,
+      "bellman_profile_finite_rate": 0.4552666862534477,
+      "slsqp_finite_rate": 0.4608214539359371
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 2.0,
+      "n": 40,
+      "span": 80,
+      "bellman_deficit": 1.1165610271857973e-05,
+      "bellman_rate": 0.4699924636354637,
+      "fixed_point_residual": 2.0733414984874798e-14
+    },
+    {
+      "p": 0.25,
+      "span_per_copy": 2.0,
+      "n": 80,
+      "span": 160,
+      "bellman_deficit": 1.0969015765033577e-05,
+      "bellman_rate": 0.46999266022997055,
+      "fixed_point_residual": 2.0733414984874798e-14
+    }
+  ],
+  "bellman_limits": {
+    "p": 0.25,
+    "n": 40,
+    "unassisted_rate": 0.28768207245182253,
+    "ideal_rate": 0.4700036292457356,
+    "unbiased_deficit": 0.0,
+    "predicted_large_span_log_slope": 4.620981203732969,
+    "large_span_grid_examples": [
+      {
+        "span_per_copy": 1.0,
+        "bellman_deficit": 0.0011270451850194652,
+        "fixed_point_residual": 2.0733414984874798e-14
+      },
+      {
+        "span_per_copy": 2.0,
+        "bellman_deficit": 1.1165610271857973e-05,
+        "fixed_point_residual": 2.0733414984874798e-14,
+        "preceding_unit_log_slope": 4.614516063253411
+      },
+      {
+        "span_per_copy": 3.0,
+        "bellman_deficit": 1.0764631725954749e-07,
+        "fixed_point_residual": 2.0733414984874798e-14,
+        "preceding_unit_log_slope": 4.641742809239977
+      },
+      {
+        "span_per_copy": 4.0,
+        "bellman_deficit": 1.0747925912994477e-09,
+        "fixed_point_residual": 2.0733414984874798e-14,
+        "preceding_unit_log_slope": 4.606723308271251
+      }
+    ]
+  }
+}
