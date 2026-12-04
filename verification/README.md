@@ -21,7 +21,7 @@ The numerical Bellman operator uses a common lattice for the clock position and 
 
 For three finite instances, the script checks the method-of-types envelope for 18 strictly positive profiles. It also uses SLSQP with an analytic gradient for five finite quadratic-over-linear instances. Each SLSQP run starts from the associated Bellman-rate profile. Its reported score is a feasible finite-block score obtained by direct evaluation after optimization.
 
-The table shows Bellman grid estimates $C_*-\min r$ for $p=1/4$, where $C_*=-\log(5/8)\approx0.470004$. The signal bias and tilted bias both lie on all three grids used here.
+The table shows Bellman grid estimates $`C_\infty-\min r`$ for $`p=1/4`$, where $`C_\infty=-\log(5/8)\approx0.470004`$. The signal bias and tilted bias both lie on all three grids used here.
 
 | Span per signal | Grid spacing 1/20 | Grid spacing 1/40 | Grid spacing 1/80 |
 | --- | ---: | ---: | ---: |
