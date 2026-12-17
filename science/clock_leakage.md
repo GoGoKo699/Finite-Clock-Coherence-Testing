@@ -126,7 +126,7 @@ In particular, choose $`\epsilon_n=e^{-\sqrt n}`$ and a clock span $`M=n^2`$. Th
 |c\rangle\langle c|-|j_0\rangle\langle j_0|
 \right\|_1\le\sqrt{\epsilon_n},
 \qquad
-\operatorname{Var}(Q)\le\mathbb E[(Q-j_0)^2]\le M^2\epsilon_n.
+\mathrm{Var}(Q)\le\mathbb E[(Q-j_0)^2]\le M^2\epsilon_n.
 ```
 
 Its phase-shift SLD quantum Fisher information, equal to four times its charge variance for a pure state, vanishes. Its relative entropy of charge asymmetry, which is just the entropy of its charge distribution for a pure clock, obeys
