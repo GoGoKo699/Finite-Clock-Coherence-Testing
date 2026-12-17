@@ -34,3 +34,9 @@ e_s\ \ge\ \frac{1-\sqrt{1-c_s}}2\ \ge\ \frac{c_s}{4}.
 The projection itself achieves $`c_s/2`$ under equal priors. Average with weights $`q_s`$ to sandwich optimal error between $`E_{n,L}(w)/4`$ and $`E_{n,L}(w)/2`$, where $`E_{n,L}(w)=\sum_s q_s c_s`$. On the scale $`-\log(\mathrm{error})/n`$, the constants contribute terms that vanish as the number of signals grows.
 
 After this reduction, the problem is to choose the clock charge probabilities. The block decomposition, clock optimization and span threshold require the model's binomial sector weights, a converse uniform over clock profiles, and a broad clock construction. [Worked example](WORKED_EXAMPLE.md) · [Span threshold](../science/threshold.md) · [Finite-ratio frontier](../science/frontier.md)
+
+## Price the clock's support and its coherent tail separately
+
+The same fidelity sandwich justifies the [charge-leakage theorem](../science/clock_leakage.md). If the clock mostly occupies charge $`j_0`$, keep just this term in the collision sum to lower-bound the Bayes error. The sector probability contains the ordinary signal charge probability plus at most the leakage allowance; the method of types then determines the reliability cost of an exponentially small tail. The matching construction is one coherent vector, not a probabilistic switch between two clock states.
+
+For a mixed clock, purification into a neutral auxiliary degeneracy leaves its charge distribution unchanged. Giving the receiver access to that purification can only improve its discrimination task: measurements on the original clock are still allowed by ignoring the auxiliary. This verifies why the pure-vector converse bounds the mixed-input problem too. Interpret the vanishing-variance example using the trace distance between two pure vectors; tiny absolute state distance does not fix the exponent of an already exponentially small error.

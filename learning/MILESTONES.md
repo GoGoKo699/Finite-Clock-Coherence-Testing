@@ -1,6 +1,6 @@
 # Thirty milestones for finite-clock coherence testing
 
-The first 12 milestones build the experiment from biased qubits, independent dephasing and the global phase restriction. The last 18 develop the charge-sector receiver, identify the span needed for the unrestricted exponent and account for the intermediate rates. The narrative gets more space because the receiver, the converse and the rate frontier each connect different finite and asymptotic arguments.
+The first 12 milestones build the experiment from biased qubits, independent dephasing and the global phase restriction. The last 18 develop the charge-sector receiver, identify the span needed for the unrestricted exponent, account for the intermediate rates, and distinguish that span from the charge-leakage resource. The narrative gets more space because the receiver, the converse and the rate frontier each connect different finite and asymptotic arguments.
 
 The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook material used along the way. The [scientific account](../science/README.md) gives the complete proofs.
 
@@ -344,26 +344,26 @@ The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook material used al
 
 **Source pointers.** [Bellman characterization](../science/bellman.md)
 
-### M29 Testing the finite claims
+### M29 The coherent-tail reliability frontier
 
-**Central question.** Which checks support the formulas, and which arguments establish the general rates?
+**Central question.** How much probability outside a single clock charge is needed to recover the unrestricted error exponent?
 
-**Understanding target.** Connect the worked sector calculation to eigenvalue and probability comparisons on small instances. Identify the analytic steps needed for asymptotic and uniform claims.
+**Understanding target.** Retain the dominant-charge term in the collision formula to derive the converse using binomial types. Follow the pure Gaussian-tail construction and recover the three regimes of the leakage-rate law.
 
-**Dependencies and story role.** Uses M13–M17 and M20–M28 to relate verifiable formulas to their proof scope.
+**Dependencies and story role.** Uses M16, M18–M19, M21 and M23–M24 to compare charge leakage with the previously established span resource.
 
-**Conceptual connection.** Finite tests diagnose errors in formulas and normalization. The rate conclusions rely on the uniform converse and the asymptotic constructions.
+**Conceptual connection.** Very small coherent tails change an already exponentially small error. An incoherent mixture that supplies the dominant charge on most trials cannot achieve the improvement. A vanishing variance or coherence entropy is consistent with a wide occupied charge interval.
 
-**Source pointers.** [Worked example](WORKED_EXAMPLE.md) · [Scientific overview](../science/README.md)
+**Source pointers.** [Charge-leakage frontier](../science/clock_leakage.md) · [Worked example](WORKED_EXAMPLE.md)
 
 ### M30 The complete resource account
 
 **Central question.** What can the finite clock accomplish, and what does the theorem leave to an implementation?
 
-**Understanding target.** Explain the receiver, why the typical fluctuation width is insufficient to recover the ideal exponent, how the three span regimes differ, and which resource is measured.
+**Understanding target.** Explain the receiver, the three span regimes, and the exact charge-leakage law. Separate occupied span from charge variance and mean energy, and distinguish finite verifier evidence from the uniform converse and asymptotic construction.
 
 **Dependencies and story role.** Synthesizes M12–M29 from the experiment to both the exact finite receiver and the limiting rate.
 
-**Conceptual connection.** The sharp result prices occupied clock charge span for arbitrary invariant readout and a disposable reference. Hardware compilation and reference return define different questions.
+**Conceptual connection.** The span and leakage laws price different aspects of a supplied disposable reference. Finite sector eigenvalue and collision checks test normalization and finite bounds, while the general rate conclusions require the analytic arguments. Mean energy, clock preparation precision, native compilation and reference return define different questions.
 
-**Source pointers.** [Scientific overview](../science/README.md) · [Model](../science/model.md) · [Span threshold](../science/threshold.md)
+**Source pointers.** [Scientific overview](../science/README.md) · [Model](../science/model.md) · [Span threshold](../science/threshold.md) · [Charge leakage](../science/clock_leakage.md) · [Verification](../verification/README.md)

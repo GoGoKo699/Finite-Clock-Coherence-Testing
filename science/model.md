@@ -21,3 +21,7 @@ For a binary word of weight $k$, its diagonal probability is $a_k=p^k(1-p)^{n-k}
 The optimum equal-prior Bayes error is denoted by $P_e^\star(n,L)$. All logarithms are natural. The exponent refers to $-n^{-1}\log P_e^\star(n,L)$, and $L$ is the maximal difference of populated integer charges in units of the signal gap. Gate synthesis, locality, clock preparation and physical runtime require separate accounting.
 
 It suffices to prove the biased theorems for $0\lt p\lt 1/2$. Reversing the signal labels and reflecting the clock around its allowed midpoint reflect the total-charge sectors and map $p$ to $1-p$. At $p=0,1$ the hypotheses coincide. The balanced case is covered by the [threshold proof](threshold.md).
+
+## Optional charge-leakage budget
+
+The [charge-leakage frontier](clock_leakage.md) adds the requirement that one clock charge, chosen as part of the clock design, has probability at least $`1-\epsilon_n`$, with $`0\lt\epsilon_n\le1/2`$. All supplied charge sectors, including the small coherent tail, still count toward span. The optimum under this added restriction has a separate reliability law; the span-only optimum above imposes no such restriction.

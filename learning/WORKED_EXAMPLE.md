@@ -31,3 +31,9 @@ With equal priors this test has error $`13/32`$.
 Subtract the dephased density matrix from the coherent matrix in the middle sector. The diagonals cancel and both off-diagonals are $`\sqrt3/4`$. The positive eigenvector is the equally weighted sum of the two basis states. The optimal conditional error in the middle sector is $`1/2-\sqrt3/8`$. The outer sectors have conditional error $`1/2`$, as the hypotheses coincide there. The optimal total error for this clock is $`1/2-\sqrt3/16`$, about 0.392 instead of the projection's 0.406.
 
 With a charge eigenstate as the clock, each sector would hold just one basis word and the two hypotheses would be indistinguishable in this one-signal example. With several signals, distinct strings can share a total charge even with a charge eigenstate. The [receiver proof](../science/receiver.md) turns that observation into the unassisted baseline and the general finite formula.
+
+## Nearly charge-eigenstate clocks at large batch size
+
+Keep the bias $`p=1/4`$. The unrestricted exponent is about 0.470004 and the unassisted one about 0.287682. The [charge-leakage frontier](../science/clock_leakage.md) gives an exponent about 0.430004 when the weight outside one charge decays at rate 0.04, and about 0.339163 when it decays at rate 0.15, provided the occupied span grows superlinearly. A subexponential but vanishing allowance retains 0.470004. These are limiting rates per signal in nats, not one-copy probabilities.
+
+A lottery that supplies a charge eigenstate on most runs cannot achieve this improvement: those runs still have the unassisted discrimination error. The clock for the theorem is a pure superposition with high probability at one charge and a coherent tail over a wide ladder.
