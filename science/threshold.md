@@ -53,3 +53,5 @@ O\big(n\sqrt{n/M}+n^2/M\big)=o(n).
 Accordingly the conditional probability of every signal word is its original diagonal probability times at most $\exp(o(n))$, uniformly across the central sectors. Their average collision contribution is at most $Z^n\exp(o(n))$. Every sector outside this range requires $|J-M/2|\gt A\sqrt{nM}$. Its total probability is at most $\exp(-(A^2/2+o(1))n)$ from the Gaussian weights and $M\leq n^2$. Collision probabilities are at most one, so these sectors do not affect the exponent. The projector attains $C_\infty$.
 
 The [linear-span frontier](frontier.md) locates all finite ratios between these two endpoints. The [Bellman analysis](bellman.md) gives the finite-ratio exponent and the rate at which it approaches $C_\infty$.
+
+The [charge-leakage frontier](clock_leakage.md) shows that a Gaussian charge law can also be used as a small, coherent tail of an almost charge-eigenstate clock. It determines the optimal exponent under a separate bound on charge leakage, without removing the superlinear span requirement for the full biased-signal exponent.

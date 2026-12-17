@@ -10,6 +10,14 @@ Ahmadi, Jennings and Rudolph formulate measurement restrictions and reference ap
 
 Bartlett, Rudolph and Spekkens describe how phase references, group twirls, and superselection rules lead to relational measurements. Bartlett, Rudolph, Spekkens and Turner study reference degradation under repeated measurements. In the present model a single reference may be consumed by a collective test of an entire batch. [Reference frames and superselection](https://arxiv.org/abs/quant-ph/0610030) · [Reference degradation](https://arxiv.org/abs/quant-ph/0602069)
 
+## Infinitesimal reference frames and charge leakage
+
+Alexander, Gvirtz-Chen and Jennings, *Infinitesimal reference frames suffice to determine the asymmetry properties of a quantum system*, New J. Phys. 24, 053023 (2022), show that infinitesimal reference frames suffice for entropic characterization of covariant state conversion. Their task is a family of entropy conditions, not the symmetric testing rate when an aligned, nearly charge-eigenstate reference is supplied and consumed. [Primary source](https://arxiv.org/abs/2107.14181)
+
+Lostaglio and Müller, *Coherence and Asymmetry Cannot be Broadcast*, Phys. Rev. Lett. 123, 020403 (2019), address asymmetry broadcasting and reference degradation. Our clock is disposable, and the [charge-leakage frontier](../science/clock_leakage.md) instead proves a sharp rate under a probability constraint on the clock's occupied charges. It uses the inherited sector projector and Gaussian span construction, extending them with a dominant-charge converse and a coherent-tail construction. Vanishing charge variance and relative entropy of asymmetry are not claims of vanishing energy stock or reference reuse. [Primary source](https://doi.org/10.1103/PhysRevLett.123.020403)
+
+[Streaming-Phase-Reference-Readout](https://github.com/GoGoKo699/Streaming-Phase-Reference-Readout) charges retained span during sequential bit decoding, whereas [Quantum-Design-Steering-Cost](https://github.com/GoGoKo699/Quantum-Design-Steering-Cost) charges reference Fisher information in exact design steering. Neither task is the asymptotic symmetric discrimination of an independently dephased alternative considered here.
+
 ## Related reference tasks
 
 [Finite-Phase-Reference-Tradeoff](https://github.com/GoGoKo699/Finite-Phase-Reference-Tradeoff) treats two pure phase labels, growing batches at fixed charge span, and conditional return of the reference. It supplies closely related sector methods and reaches polynomial error laws. The present diagonal alternative has no private phase label. It gives a positive unassisted exponent whose restoration by a growing clock requires a new bound.

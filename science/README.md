@@ -7,5 +7,6 @@ The question is how much phase reference is needed to make a globally charge-con
 3. The [threshold proof](threshold.md) establishes the ideal-rate criterion by a Gaussian construction and a converse uniform over clock profiles and invariant measurements. It also identifies the unassisted exponent and the balanced exception.
 4. The [linear-span theorem](frontier.md) describes the full curve of exponents with a fixed span per copy.
 5. The [Bellman formula](bellman.md) characterizes that curve and quantifies its convergence to the unrestricted rate.
+6. The [charge-leakage frontier](clock_leakage.md) gives the exact exponent when most clock weight occupies one charge. With superlinear span, an almost charge-eigenstate pure clock can retain the full exponent while its charge variance and relative entropy of asymmetry vanish. The theorem separates support width, coherent tail probability and mean energy.
 
 [Related work](../references/RELATED_WORK.md) identifies inherited results and nearby reference-frame tasks. The [verification guide](../verification/README.md) maps finite numerical checks to the theory. The [learning route](../learning/README.md) develops the quantum information and probability arguments in order.

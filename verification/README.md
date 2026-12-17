@@ -5,9 +5,10 @@ Run from the repository root using Python 3.12.
 ```sh
 python -m pip install -r verification/requirements.txt
 OPENBLAS_NUM_THREADS=1 python verification/verify.py --output verification/results.json
+OPENBLAS_NUM_THREADS=1 python verification/verify_clock_leakage.py --output verification/leakage_results.json
 ```
 
-The script exits with an error if a check fails. Without `--output`, it prints the JSON report. The seed, full numerical results and package versions are recorded in [results.json](results.json). All scores are probabilities or rates per input signal using natural logarithms.
+The scripts exit with an error if a check fails. Without `--output`, each prints its JSON report. The seed, numerical results and package versions of the original checks are recorded in [results.json](results.json); the new checks have a separate [leakage report](leakage_results.json). All scores are probabilities or rates per input signal using natural logarithms.
 
 ## Finite receivers
 
@@ -32,3 +33,19 @@ The table shows Bellman grid estimates $`C_\infty-\min r`$ for $`p=1/4`$, where 
 | 2.00 | 0.469992 | 0.469992 | 0.469993 |
 
 The large-span examples in the JSON show deficits of about $1.13\times10^{-3}$, $1.12\times10^{-5}$, $1.08\times10^{-7}$, and $1.07\times10^{-9}$ at integer ratios 1 through 4 on the grid of spacing 1/40. The corresponding unit-span decreases in log deficit range from 4.607 to 4.642, near the analytic large-span slope 4.621. The iteration residual bounds the accuracy of each discrete fixed point. The continuum limit has a separate analytic justification.
+
+
+## Charge-leakage frontier
+
+The additional verifier reconstructs the sector collision expression in the log domain without materializing the full signal Hilbert space. It checks the dominant-charge converse on 55 seeded random profiles, tests the collision formula and fidelity sandwich against direct sector Helstrom diagonalization in 20 small cases, and verifies the piecewise expression for the limiting rate by scalar minimization. The large-batch calculation compares finite projection rates and analytically predicted limits at several leakage rates and batch sizes. All finite Gaussian-tail examples satisfy the two finite projection bounds.
+
+For the signal bias fixed at 1/4, the following representative projection rates use 384 signals and a span of 30100 charge units. At zero limiting leakage rate the allowance is $`\epsilon_n=e^{-\sqrt n}`$; otherwise it is $`\epsilon_n=e^{-\gamma n}/4`$.
+
+| Limiting leakage rate | Finite projection rate | Predicted limiting rate |
+| ---: | ---: | ---: |
+| 0 | 0.403638 | 0.470004 |
+| 0.04 | 0.410710 | 0.430004 |
+| 0.15 | 0.330542 | 0.339163 |
+| 0.35 | 0.286626 | 0.287682 |
+
+The finite projection rate is $`-\log E(w)/n`$, not an exact finite optimum Bayes exponent. At zero limiting rate the allowance is relatively smaller at this finite batch size than the allowance for leakage rate 0.04, so the order of those two finite entries need not match the limiting order. The [leakage theorem](../science/clock_leakage.md) proves the rate by combining its uniform converse with the coherent Gaussian-tail construction; numerical convergence is supporting evidence, not an extrapolation used to prove it. All probabilities count every run.
