@@ -9,4 +9,6 @@ The question is how much phase reference is needed to make a globally charge-con
 5. The [Bellman formula](bellman.md) characterizes that curve and quantifies its convergence to the unrestricted rate.
 6. The [charge-leakage frontier](clock_leakage.md) gives the exact exponent when most clock weight occupies one charge. With superlinear span, an almost charge-eigenstate pure clock can retain the full exponent while its charge variance and relative entropy of asymmetry vanish. The theorem separates support width, coherent tail probability and mean energy.
 
+7. The [relative-phase alignment theorem](phase_alignment.md) adds one hidden Gaussian relative offset per whole batch. For biased signals, recovering the ideal error exponent requires both superlinear span and $`n\sigma_n^2\to0`$. If the variance decays more slowly than inverse batch size, the exponent collapses to the clock-free value irrespective of span; every positive critical variance gives a strict deficit. The new accepting subspace is derived and implemented inside charge sectors.
+
 [Related work](../references/RELATED_WORK.md) identifies inherited results and nearby reference-frame tasks. The [verification guide](../verification/README.md) maps finite numerical checks to the theory. The [learning route](../learning/README.md) develops the quantum information and probability arguments in order.

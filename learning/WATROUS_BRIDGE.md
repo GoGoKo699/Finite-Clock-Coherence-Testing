@@ -40,3 +40,12 @@ After this reduction, the problem is to choose the clock charge probabilities. T
 The same fidelity sandwich justifies the [charge-leakage theorem](../science/clock_leakage.md). If the clock mostly occupies charge $`j_0`$, keep just this term in the collision sum to lower-bound the Bayes error. The sector probability contains the ordinary signal charge probability plus at most the leakage allowance; the method of types then determines the reliability cost of an exponentially small tail. The matching construction is one coherent vector, not a probabilistic switch between two clock states.
 
 For a mixed clock, purification into a neutral auxiliary degeneracy leaves its charge distribution unchanged. Giving the receiver access to that purification can only improve its discrimination task: measurements on the original clock are still allowed by ignoring the auxiliary. This verifies why the pure-vector converse bounds the mixed-input problem too. Interpret the vanishing-variance example using the trace distance between two pure vectors; tiny absolute state distance does not fix the exponent of an already exponentially small error.
+
+
+## Test a mixed coherent hypothesis after relative-phase noise
+
+The [relative-phase alignment theorem](../science/phase_alignment.md) uses the same binary decision of Theorem 3.4, but its coherent alternative is now a mixture over phase offsets. The pure-vector fidelity argument is not applicable unchanged. Instead form a Gaussian-weighted average ket $`v_a`$ by multiplying each coherent vector by $`e^{-ia\delta}`$ before averaging. Cauchy–Schwarz gives $`\rho_\sigma\succeq v_a v_a^\dagger`$. This is a positive-operator bound, not a measurement of the phase draw.
+
+Use Watrous's binary effect and its complement to split $`v_a`$ into two pieces. The weighted norm of their sum bounds the combined two decision errors from below. The resulting finite witness distinguishes the ordinary binomial charge distribution centered at $`p`$ from the tilted law centered at $`p_2`$. Their different Gaussian-filtered rates force an exponent deficit at positive inverse-batch-size variance.
+
+The attaining receiver replaces the rank-one aligned-state projector by a subspace with a small number of basis excitations. When lifted into total-charge sectors, the span theorem's broad clock distorts the ideal likelihood only by multiplicative subexponential factors. These are the additional steps beyond the textbook's general binary-state discrimination tools.

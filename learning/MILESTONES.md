@@ -1,6 +1,6 @@
 # Thirty milestones for finite-clock coherence testing
 
-The first 12 milestones build the experiment from biased qubits, independent dephasing and the global phase restriction. The last 18 develop the charge-sector receiver, identify the span needed for the unrestricted exponent, account for the intermediate rates, and distinguish that span from the charge-leakage resource. The narrative gets more space because the receiver, the converse and the rate frontier each connect different finite and asymptotic arguments.
+The first 12 milestones build the experiment from biased qubits, independent dephasing and the global phase restriction. The last 18 develop the charge-sector receiver, identify the span needed for the unrestricted exponent, account for the intermediate rates, and distinguish that span from charge leakage and relative-phase alignment. The narrative gets more space because the receiver, the converse and the rate frontier each connect different finite and asymptotic arguments.
 
 The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook material used along the way. The [scientific account](../science/README.md) gives the complete proofs.
 
@@ -322,29 +322,17 @@ The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook material used al
 
 ### M27 A Bellman equation for the rate gap
 
-**Central question.** Why does the finite-ratio optimization admit a fixed-point description?
+**Central question.** Why does the finite-ratio optimization admit a fixed-point description, and what controls its large-ratio deficit?
 
-**Understanding target.** Rewrite clock probabilities as exponential profiles and use binomial large deviations and log sums to expose the half-contractive max–min map.
+**Understanding target.** Rewrite clock probabilities as exponential profiles and use binomial large deviations and log sums to expose the half-contractive max–min map. Relate the step in the optimized charge profile to the difference $`p-p_2`$ between the ordinary and tilted signal charges, and recover the sharp logarithmic decay rate.
 
-**Dependencies and story role.** Uses M21 and M25–M26 to convert the finite variational problem to a continuum equation.
+**Dependencies and story role.** Uses M21 and M25–M26 to convert the finite variational problem to a continuum equation and describe the approach to the unrestricted rate.
 
-**Conceptual connection.** The fixed point represents the asymptotic cost of arranging clock weights across total-charge sectors.
-
-**Source pointers.** [Bellman characterization](../science/bellman.md)
-
-### M28 The large-ratio decay of the gap
-
-**Central question.** What controls the decay rate as the finite multiple grows?
-
-**Understanding target.** Relate the step in the optimized charge profile to the difference between the two favored signal weights $`p-p_2`$. Interpret the matching bounds on the logarithmic gap.
-
-**Dependencies and story role.** Uses M21 and M27 to describe the approach to the unrestricted rate.
-
-**Conceptual connection.** The limit first uses large signal batches at a fixed ratio. The large-ratio law subsequently varies that ratio.
+**Conceptual connection.** The fixed point represents the asymptotic cost of arranging clock weights across total-charge sectors. The large-ratio law takes large signal batches at a fixed span ratio first, and then varies that ratio.
 
 **Source pointers.** [Bellman characterization](../science/bellman.md)
 
-### M29 The coherent-tail reliability frontier
+### M28 The coherent-tail reliability frontier
 
 **Central question.** How much probability outside a single clock charge is needed to recover the unrestricted error exponent?
 
@@ -356,14 +344,26 @@ The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook material used al
 
 **Source pointers.** [Charge-leakage frontier](../science/clock_leakage.md) · [Worked example](WORKED_EXAMPLE.md)
 
+### M29 The relative-phase accuracy threshold
+
+**Central question.** Which relative phase precision is needed to keep an exponential improvement from a wide clock?
+
+**Understanding target.** Model a single hidden Gaussian offset shared by the coherent batch. Derive the positive rank-one witness and explain the distinct filtering rates at $`p`$ and $`p_2`$. Follow the small-excitation subspace test and its multiplicative charge-sector bounds.
+
+**Dependencies and story role.** Uses M05, M12–M18, M21, M23–M24 and M28 to relax the relative-alignment promise without conflating it with span or leakage.
+
+**Conceptual connection.** Unobserved common phase noise has a different effect from independent dephasing. For biased signals the ideal exponent requires both superlinear span and $`n\sigma_n^2\to0`$; any fixed positive critical value incurs a deficit. The original rank-one pure witness must be replaced by a subspace receiver when the coherent hypothesis is mixed.
+
+**Source pointers.** [Relative-phase alignment threshold](../science/phase_alignment.md) · [Watrous bridge](WATROUS_BRIDGE.md#test-a-mixed-coherent-hypothesis-after-relative-phase-noise)
+
 ### M30 The complete resource account
 
 **Central question.** What can the finite clock accomplish, and what does the theorem leave to an implementation?
 
-**Understanding target.** Explain the receiver, the three span regimes, and the exact charge-leakage law. Separate occupied span from charge variance and mean energy, and distinguish finite verifier evidence from the uniform converse and asymptotic construction.
+**Understanding target.** Explain the receiver, the three span regimes, the exact charge-leakage law and the sharp relative-phase variance threshold. Separate occupied span from charge variance and mean energy, and distinguish finite verifier evidence from the uniform converse and asymptotic construction.
 
-**Dependencies and story role.** Synthesizes M12–M29 from the experiment to both the exact finite receiver and the limiting rate.
+**Dependencies and story role.** Synthesizes M12–M29 from the experiment to the exact finite aligned receiver, limiting rates and mixed-hypothesis alignment threshold.
 
-**Conceptual connection.** The span and leakage laws price different aspects of a supplied disposable reference. Finite sector eigenvalue and collision checks test normalization and finite bounds, while the general rate conclusions require the analytic arguments. Mean energy, clock preparation precision, native compilation and reference return define different questions.
+**Conceptual connection.** The span, leakage and alignment laws price different aspects of a supplied disposable reference. Finite sector eigenvalue and collision checks test normalization and finite bounds, while the general rate conclusions require the analytic arguments. Mean energy, native compilation, acquisition of alignment accuracy, reference return and the joint leakage-plus-alignment optimum define different questions.
 
-**Source pointers.** [Scientific overview](../science/README.md) · [Model](../science/model.md) · [Span threshold](../science/threshold.md) · [Charge leakage](../science/clock_leakage.md) · [Verification](../verification/README.md)
+**Source pointers.** [Scientific overview](../science/README.md) · [Model](../science/model.md) · [Span threshold](../science/threshold.md) · [Charge leakage](../science/clock_leakage.md) · [Phase alignment](../science/phase_alignment.md) · [Verification](../verification/README.md)

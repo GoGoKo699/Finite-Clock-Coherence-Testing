@@ -31,7 +31,17 @@ C_\gamma=\min_{0\le x\le1}
 
 The [charge-leakage frontier](science/clock_leakage.md) gives its three explicit regions and a pure-clock construction. With $`\epsilon_n=e^{-\sqrt n}`$, the full exponent is recovered while the clock's phase Fisher information and relative entropy of asymmetry vanish. This still needs a superlinear occupied charge span and precise coherent amplitudes; it does not imply vanishing mean energy or establish low preparation cost.
 
-These results concern symmetric error under a shared but unknown phase and ideal charge-conserving joint control. When $p=1/2$, the clock-free exponent is already unrestricted. Biases above one half follow by reversing the charge labels.
+## Relative-phase accuracy is a second threshold
+
+Suppose a hidden Gaussian phase offset of variance $`\sigma_n^2`$ is shared by the entire coherent signal batch relative to the supplied clock. For fixed biased signals the [alignment theorem](science/phase_alignment.md) gives the sharp criterion for recovering the perfectly aligned unrestricted exponent:
+
+```math
+L_n/n\to\infty,\qquad n\sigma_n^2\to0.
+```
+
+If $`n\sigma_n^2\to\infty`$, the error exponent is the clock-free rate $`-\log(1-p)`$ regardless of the clock's span. Every positive finite limiting value of $`n\sigma_n^2`$ causes a strict deficit even with an ideal phase reference. A charge-sector receiver with a wider accepting subspace tolerates the vanishing relative mismatch and attains the ideal exponent on the fast-alignment side. The exact critical-rate function remains outside this theorem. There is no additional charge-leakage constraint in this alignment analysis.
+
+All three resource results concern symmetric error, mandatory decisions and ideal charge-conserving joint control. The span and leakage theorems take exact relative alignment; the alignment theorem adds the stated independent batch-common offset. When $p=1/2$, the clock-free exponent is already unrestricted. Biases above one half follow by reversing the charge labels.
 
 ## Read and reproduce
 
@@ -42,6 +52,7 @@ These results concern symmetric error under a shared but unknown phase and ideal
 | What forces the superlinear threshold? | [Threshold theorem](science/threshold.md) |
 | What happens at fixed span per copy? | [Linear-span frontier](science/frontier.md) and [Bellman formula](science/bellman.md) |
 | Can almost all clock weight occupy one charge? | [Charge-leakage reliability frontier](science/clock_leakage.md) |
+| How accurately must the clock be aligned? | [Relative-phase alignment threshold](science/phase_alignment.md) |
 | Which ingredients are inherited? | [Related work](references/RELATED_WORK.md) |
 | How can I reproduce the finite calculations? | [Verification](verification/README.md) |
 

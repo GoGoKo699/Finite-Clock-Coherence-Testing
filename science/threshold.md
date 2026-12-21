@@ -55,3 +55,5 @@ Accordingly the conditional probability of every signal word is its original dia
 The [linear-span frontier](frontier.md) locates all finite ratios between these two endpoints. The [Bellman analysis](bellman.md) gives the finite-ratio exponent and the rate at which it approaches $C_\infty$.
 
 The [charge-leakage frontier](clock_leakage.md) shows that a Gaussian charge law can also be used as a small, coherent tail of an almost charge-eigenstate clock. It determines the optimal exponent under a separate bound on charge leakage, without removing the superlinear span requirement for the full biased-signal exponent.
+
+The span criterion assumes perfect relative alignment. The [alignment theorem](phase_alignment.md) gives the independent Gaussian mismatch threshold and extends the broad clock construction to a different, higher-rank sector projector.
