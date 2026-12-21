@@ -61,3 +61,5 @@ P_e^\star(1,L)=\frac{1-\sqrt{p(1-p)}\cos(\pi/(L+2))}{2}.
 ```
 
 The fixed-span [frontier](frontier.md) addresses growing batches rather than this one-copy optimum.
+
+The pure-vector and secular formulas above assume perfect relative phase alignment. With Gaussian batch-common mismatch the coherent hypothesis is mixed inside each sector; the [alignment theorem](phase_alignment.md) constructs its own subspace receiver and converse rather than using the aligned pure-state fidelity sandwich unchanged.

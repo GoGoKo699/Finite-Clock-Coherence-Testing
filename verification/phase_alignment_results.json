@@ -1,0 +1,52 @@
+{
+  "seed": 83037,
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "rank_one_witness_cases": 552,
+  "minimum_psd_eigenvalue": -6.797526327861127e-17,
+  "minimum_witness_margin": 3.8146972656249077e-06,
+  "full_word_sector_cases": 48,
+  "maximum_sector_error_residual": 1.1102230246251565e-16,
+  "finite_subspace_sector_cases": 630,
+  "minimum_reweighting_bound_margin": -3.2548971714020527e-16,
+  "one_copy_formula_residual": 1.1102230246251565e-16,
+  "critical_converse_examples": [
+    {
+      "lambda": 0.01,
+      "J_p_at_p2": 0.0002241598194852982,
+      "critical_upper_rate": 0.46977946942625026,
+      "finite_n": 2048,
+      "finite_witness_upper_rate": 0.47045618945066164
+    },
+    {
+      "lambda": 0.1,
+      "J_p_at_p2": 0.0021690532736923103,
+      "critical_upper_rate": 0.46783457597204325,
+      "finite_n": 2048,
+      "finite_witness_upper_rate": 0.468509797728959
+    },
+    {
+      "lambda": 1.0,
+      "J_p_at_p2": 0.016531498378714954,
+      "critical_upper_rate": 0.45347213086702065,
+      "finite_n": 2048,
+      "finite_witness_upper_rate": 0.45414095513041597
+    },
+    {
+      "lambda": 10.0,
+      "J_p_at_p2": 0.05240188396587697,
+      "critical_upper_rate": 0.4176017452798586,
+      "finite_n": 2048,
+      "finite_witness_upper_rate": 0.4183061337146294
+    },
+    {
+      "lambda": 100.0,
+      "J_p_at_p2": 0.06959950017378029,
+      "critical_upper_rate": 0.4004041290719553,
+      "finite_n": 2048,
+      "finite_witness_upper_rate": 0.4011723919483766
+    }
+  ],
+  "clock_free_exponent": 0.2876820724517809,
+  "aligned_unrestricted_exponent": 0.4700036292457356
+}

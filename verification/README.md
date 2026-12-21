@@ -6,9 +6,10 @@ Run from the repository root using Python 3.12.
 python -m pip install -r verification/requirements.txt
 OPENBLAS_NUM_THREADS=1 python verification/verify.py --output verification/results.json
 OPENBLAS_NUM_THREADS=1 python verification/verify_clock_leakage.py --output verification/leakage_results.json
+OPENBLAS_NUM_THREADS=1 python verification/verify_phase_alignment.py --output verification/phase_alignment_results.json
 ```
 
-The scripts exit with an error if a check fails. Without `--output`, each prints its JSON report. The seed, numerical results and package versions of the original checks are recorded in [results.json](results.json); the new checks have a separate [leakage report](leakage_results.json). All scores are probabilities or rates per input signal using natural logarithms.
+The scripts exit with an error if a check fails. Without `--output`, each prints its JSON report. The seed, numerical results and package versions of the original checks are recorded in [results.json](results.json); the additional checks have separate [leakage](leakage_results.json) and [relative-phase alignment](phase_alignment_results.json) reports. All scores are probabilities or rates per input signal using natural logarithms.
 
 ## Finite receivers
 
@@ -49,3 +50,19 @@ For the signal bias fixed at 1/4, the following representative projection rates 
 | 0.35 | 0.286626 | 0.287682 |
 
 The finite projection rate is $`-\log E(w)/n`$, not an exact finite optimum Bayes exponent. At zero limiting rate the allowance is relatively smaller at this finite batch size than the allowance for leakage rate 0.04, so the order of those two finite entries need not match the limiting order. The [leakage theorem](../science/clock_leakage.md) proves the rate by combining its uniform converse with the coherent Gaussian-tail construction; numerical convergence is supporting evidence, not an extrapolation used to prove it. All probabilities count every run.
+
+
+## Relative-phase alignment
+
+The phase-alignment verifier constructs the Gaussian phase-mixture density matrix in the symmetric Dicke basis. It checks positive rank-one domination and the finite witness lower bound against exact finite Helstrom discrimination in 552 cases. It independently builds the full binary-word charge-sector matrices in 48 cases, comparing their optimal error with the symmetric-block reduction (largest absolute residual below $`2\times10^{-16}`$). It checks both multiplicative projector inequalities in 630 finite sectors using explicitly rotated Dicke subspaces and Gaussian clock weights, and verifies the one-copy mismatch formula. All probabilities count every trial. Floating-point residuals of the positive-operator and projector checks are below the numerical tolerance.
+
+At bias 1/4 the clock-free and aligned ideal rates are about 0.287682 and 0.470004. The critical inverse-batch-size variance parameter $`\lambda=n\sigma_n^2`$ gives the following representative **upper bounds on the optimum rate**, from the $`t=p_2`$ witness. They are not estimates of the exact critical-rate function.
+
+| Critical variance parameter | Asymptotic converse bound | Finite witness bound at 2048 signals |
+| ---: | ---: | ---: |
+| 0.01 | 0.469779 | 0.470456 |
+| 0.10 | 0.467835 | 0.468510 |
+| 1 | 0.453472 | 0.454141 |
+| 10 | 0.417602 | 0.418306 |
+
+The finite witness bound can exceed the limiting perfectly aligned rate because finite constant factors contribute to the negative logarithm per signal. The [alignment theorem](../science/phase_alignment.md) proves the strict deficit for every positive limiting critical variance, the clock-free collapse for larger variance, and the attaining finite-span construction when the variance is smaller than inverse batch size. The numerical calculations check the finite formulas rather than determining the exact critical exponent.

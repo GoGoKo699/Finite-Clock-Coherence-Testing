@@ -37,3 +37,14 @@ With a charge eigenstate as the clock, each sector would hold just one basis wor
 Keep the bias $`p=1/4`$. The unrestricted exponent is about 0.470004 and the unassisted one about 0.287682. The [charge-leakage frontier](../science/clock_leakage.md) gives an exponent about 0.430004 when the weight outside one charge decays at rate 0.04, and about 0.339163 when it decays at rate 0.15, provided the occupied span grows superlinearly. A subexponential but vanishing allowance retains 0.470004. These are limiting rates per signal in nats, not one-copy probabilities.
 
 A lottery that supplies a charge eigenstate on most runs cannot achieve this improvement: those runs still have the unassisted discrimination error. The clock for the theorem is a pure superposition with high probability at one charge and a coherent tail over a wide ladder.
+
+
+## One-copy response to a Gaussian relative offset
+
+Keep the original one-signal, two-charge clock of the first example. Average the coherent signal phase factor over a mean-zero Gaussian of variance $`\sigma^2`$. The central sector's diagonal entries remain 3/4 and 1/4, but each off-diagonal is multiplied by $`e^{-\sigma^2/2}`$. The exact total error for this clock becomes
+
+```math
+P_e(1,1;\sigma)=\frac12-\frac{\sqrt3}{16}e^{-\sigma^2/2}.
+```
+
+As the relative phase becomes fully random the one-copy error becomes one half. In a large common-phase batch, the corresponding clock-free test still distinguishes coherent from independently dephased signals using interference within each fixed signal-charge sector. The [alignment theorem](../science/phase_alignment.md) shows that fixed Gaussian mismatch destroys only the exponent improvement from the clock, not this baseline distinction.
