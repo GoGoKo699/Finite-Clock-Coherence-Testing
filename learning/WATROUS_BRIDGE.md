@@ -10,7 +10,7 @@ John Watrous, *The Theory of Quantum Information*, Cambridge University Press, 2
 
 ## Apply the binary test inside a charge sector
 
-Watrous writes the prior probability as $`\lambda`$. In this project the priors are equal and $`\lambda`$ denotes the limiting ratio of clock span to signal count. The book's density operators become the normalized pair $`\lvert v_s\rangle\langle v_s\rvert`$ and $`D_s`$ at a given total charge $`s`$, with $`q_s`$ the common probability of that sector. Reading the charge leaves the prior odds at one to one.
+Watrous writes the prior probability as $`\lambda`$. Here the priors are equal. The span and mean-energy results use $`\lambda`$ for the limiting budget per signal. The book's density operators become the normalized pair $`\lvert v_s\rangle\langle v_s\rvert`$ and $`D_s`$ at a given total charge $`s`$, with $`q_s`$ the common probability of that sector. Reading the charge leaves the prior odds at one to one.
 
 The step that selects these state pairs comes from the physical model. A matrix element between charges $`s`$ and $`s'`$ picks up the factor $`e^{i\theta(s-s')}`$ under a common phase rotation. Averaging over one period removes it unless the charges agree. Every allowed measurement already commutes with total charge, so its statistics agree before and after this averaging. A clock of charge $`j`$ lets signal strings of weight $`k`$ share a sector whenever $`k+j=s`$.
 
@@ -49,3 +49,9 @@ The [relative-phase alignment theorem](../science/phase_alignment.md) uses the s
 Use Watrous's binary effect and its complement to split $`v_a`$ into two pieces. The weighted norm of their sum bounds the combined two decision errors from below. The resulting finite witness distinguishes the ordinary binomial charge distribution centered at $`p`$ from the tilted law centered at $`p_2`$. Their different Gaussian-filtered rates force an exponent deficit at positive inverse-batch-size variance.
 
 The attaining receiver replaces the rank-one aligned-state projector by a subspace with a small number of basis excitations. When lifted into total-charge sectors, the span theorem's broad clock distorts the ideal likelihood only by multiplicative subexponential factors. These are the additional steps beyond the textbook's general binary-state discrimination tools.
+
+## Beyond the exponent at fixed mean
+
+The [mean-energy theorem](../science/mean_energy.md) allows infinitely many clock charges. At fixed total charge there are still at most $`2^n`$ populated word vectors. Apply the same finite-dimensional results in each block, then average using the common charge probabilities.
+
+To obtain the [exact coefficient](../science/fixed_mean.md), go back to Theorem 3.4. For each fixed positive sector, the largest conditional diagonal entry tends to zero along competitive clock sequences. The positive eigenvalue equation then makes the conditional optimum asymptotic to half the collision probability. At total charge zero the alternatives coincide. This refinement is what permits a coefficient comparison after the exponential rate and the power of the batch size have both been removed.

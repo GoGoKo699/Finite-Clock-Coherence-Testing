@@ -20,6 +20,18 @@ C_\infty=-\log\big((1-p)^2+p^2\big).
 
 The [charge-sector receiver](science/receiver.md) projects onto the conditional coherent state in each total-charge sector. It never rejects a coherent input and achieves the optimal symmetric error exponent. A [fixed-point formula](science/bellman.md) determines the exponent at every finite span per copy. After the large-batch limit, the span per copy needed for a small deficit grows logarithmically in the inverse deficit. The sharp logarithmic decay rate in that ratio is $\log(2)/(p-p_2)$, with $p_2=p^2/((1-p)^2+p^2)$.
 
+## Mean energy depends on which level is favored
+
+A clock can have a wide span and still have very little energy above its ground. The [mean-energy theorem](science/mean_energy.md) puts the ground at zero, charges the initial mean in signal gaps and removes the span cap. The answer depends on the direction of the signal bias.
+
+| Excited population | Mean energy needed for the ideal exponent |
+| --- | --- |
+| Below one half | The mean budget per signal must diverge. At any finite ratio the entire rate curve agrees with the span curve. |
+| Above one half | Even a budget tending to zero subexponentially suffices. Exponential decay along any subsequence rules out the full rate. |
+| One half | No clock is needed. |
+
+Below one half, a [fixed mean budget](science/fixed_mean.md) of $`E`$ gaps changes the optimal error by a factor of order $`n^{-\lfloor E\rfloor/2}`$ relative to a clock at its ground. The coefficient varies between integer thresholds. At most three occupied charges suffice to attain the sharp asymptotic coefficient.
+
 ## Charge leakage is a different resource
 
 A clock that is almost a charge eigenstate can still attain the full error exponent, provided its small coherent tail has sufficiently large charge span. If one charge has probability at least $`1-\epsilon_n`$, the leakage allowance decays at rate $`\gamma=\lim -\log(\epsilon_n)/n`$, and the span is superlinear, the exact optimal exponent is
@@ -29,7 +41,7 @@ C_\gamma=\min_{0\le x\le1}
 \bigl[-x\log p-(1-x)\log(1-p)+(D(x\|p)-\gamma)_+\bigr].
 ```
 
-The [charge-leakage frontier](science/clock_leakage.md) gives its three explicit regions and a pure-clock construction. With $`\epsilon_n=e^{-\sqrt n}`$, the full exponent is recovered while the clock's phase Fisher information and relative entropy of asymmetry vanish. This still needs a superlinear occupied charge span and precise coherent amplitudes; it does not imply vanishing mean energy or establish low preparation cost.
+The [charge-leakage frontier](science/clock_leakage.md) gives its three explicit regions and a pure-clock construction. With $`\epsilon_n=e^{-\sqrt n}`$, the full exponent is recovered while the clock's phase Fisher information and relative entropy of asymmetry vanish. This construction still needs a superlinear occupied charge span and precise coherent amplitudes. Its dominant charge can sit far above the ground.
 
 ## Relative-phase accuracy is a second threshold
 
@@ -41,7 +53,7 @@ L_n/n\to\infty,\qquad n\sigma_n^2\to0.
 
 If $`n\sigma_n^2\to\infty`$, the error exponent is the clock-free rate $`-\log(1-p)`$ regardless of the clock's span. Every positive finite limiting value of $`n\sigma_n^2`$ causes a strict deficit even with an ideal phase reference. A charge-sector receiver with a wider accepting subspace tolerates the vanishing relative mismatch and attains the ideal exponent on the fast-alignment side. The exact critical-rate function remains outside this theorem. There is no additional charge-leakage constraint in this alignment analysis.
 
-All three resource results concern symmetric error, mandatory decisions and ideal charge-conserving joint control. The span and leakage theorems take exact relative alignment; the alignment theorem adds the stated independent batch-common offset. When $p=1/2$, the clock-free exponent is already unrestricted. Biases above one half follow by reversing the charge labels.
+All results concern symmetric error, mandatory decisions and ideal charge-conserving joint control. The span, mean and leakage results assume exact relative alignment. Reversing both charge labels preserves a span cap but can change the mean above the ground.
 
 ## Read and reproduce
 
@@ -51,6 +63,7 @@ All three resource results concern symmetric error, mandatory decisions and idea
 | How does the finite receiver work? | [Exact receiver and finite error](science/receiver.md) |
 | What forces the superlinear threshold? | [Threshold theorem](science/threshold.md) |
 | What happens at fixed span per copy? | [Linear-span frontier](science/frontier.md) and [Bellman formula](science/bellman.md) |
+| What does energy above the ground buy? | [Mean-energy law and scalar rate formula](science/mean_energy.md) and [exact fixed-budget asymptotics](science/fixed_mean.md) |
 | Can almost all clock weight occupy one charge? | [Charge-leakage reliability frontier](science/clock_leakage.md) |
 | How accurately must the clock be aligned? | [Relative-phase alignment threshold](science/phase_alignment.md) |
 | Which ingredients are inherited? | [Related work](references/RELATED_WORK.md) |

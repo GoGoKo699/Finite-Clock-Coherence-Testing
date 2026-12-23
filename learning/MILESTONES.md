@@ -1,6 +1,6 @@
 # Thirty milestones for finite-clock coherence testing
 
-The first 12 milestones build the experiment from biased qubits, independent dephasing and the global phase restriction. The last 18 develop the charge-sector receiver, identify the span needed for the unrestricted exponent, account for the intermediate rates, and distinguish that span from charge leakage and relative-phase alignment. The narrative gets more space because the receiver, the converse and the rate frontier each connect different finite and asymptotic arguments.
+The first 12 milestones build the experiment from biased qubits, independent dephasing and the global phase restriction. The last 18 develop the charge-sector receiver, identify the span needed for the unrestricted exponent, account for the intermediate rates, and distinguish that span from mean energy, charge leakage and relative-phase alignment. The narrative gets more space because the receiver, the converse and the rate frontier each connect different finite and asymptotic arguments.
 
 The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook material used along the way. The [scientific account](../science/README.md) gives the complete proofs.
 
@@ -50,7 +50,7 @@ The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook material used al
 
 **Dependencies and story role.** Uses M01 and M03 to match the clock charge units to one signal gap.
 
-**Conceptual connection.** Shifting every clock charge by the same integer relabels joint sectors. Coherence across distinct charges is the supplied resource.
+**Conceptual connection.** Shifting every clock charge by the same integer relabels joint sectors. The shift costs energy if the ground is fixed.
 
 **Source pointers.** [Clock model](../science/model.md)
 
@@ -252,7 +252,7 @@ The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook material used al
 
 **Central question.** Why does a second binomial parameter appear in the converse?
 
-**Understanding target.** Normalize the squared word probabilities and identify the new parameter $`p_2=p^2/Z`$ after charge reversal gives $`p\lt 1/2`$.
+**Understanding target.** Normalize the squared word probabilities and identify the new parameter $`p_2=p^2/Z`$ for either bias. Explain why reversing the ladder preserves span and can change its mean.
 
 **Dependencies and story role.** Uses M16 and M19–M20 to find the weights relevant to false positives.
 
@@ -330,7 +330,7 @@ The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook material used al
 
 **Conceptual connection.** The fixed point represents the asymptotic cost of arranging clock weights across total-charge sectors. The large-ratio law takes large signal batches at a fixed span ratio first, and then varies that ratio.
 
-**Source pointers.** [Bellman characterization](../science/bellman.md)
+**Source pointers.** [Bellman characterization](../science/bellman.md) · [Scalar formula](../science/mean_energy.md#a-scalar-formula)
 
 ### M28 The coherent-tail reliability frontier
 
@@ -356,14 +356,14 @@ The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook material used al
 
 **Source pointers.** [Relative-phase alignment threshold](../science/phase_alignment.md) · [Watrous bridge](WATROUS_BRIDGE.md#test-a-mixed-coherent-hypothesis-after-relative-phase-noise)
 
-### M30 The complete resource account
+### M30 The cost of a fixed ground
 
-**Central question.** What can the finite clock accomplish, and what does the theorem leave to an implementation?
+**Central question.** Why can one bias reach the full rate with vanishing mean energy while its reflection requires a superlinear budget?
 
-**Understanding target.** Explain the receiver, the three span regimes, the exact charge-leakage law and the sharp relative-phase variance threshold. Separate occupied span from charge variance and mean energy, and distinguish finite verifier evidence from the uniform converse and asymptotic construction.
+**Understanding target.** Compare the ordinary and tilted signal charges. Sum the clock moment inequality over dyadic scales and recover the span curve for the lower bias. Construct the coherent geometric tail for the upper bias. At fixed mean and lower bias, explain why one extra full gap changes the power of the batch size by one half.
 
-**Dependencies and story role.** Synthesizes M12–M29 from the experiment to the exact finite aligned receiver, limiting rates and mixed-hypothesis alignment threshold.
+**Dependencies and story role.** Uses M15–M16 for the exact sector error, M21–M22 and M27 for the scalar converse, and M28–M29 to distinguish coherent tails from inaccurate alignment.
 
-**Conceptual connection.** The span, leakage and alignment laws price different aspects of a supplied disposable reference. Finite sector eigenvalue and collision checks test normalization and finite bounds, while the general rate conclusions require the analytic arguments. Mean energy, native compilation, acquisition of alignment accuracy, reference return and the joint leakage-plus-alignment optimum define different questions.
+**Conceptual connection.** A small coherent tail has a direction on a ladder with a ground. Check how this determines the mean cost. Distinguish the supplied energy from preparation work, reference return and control accuracy.
 
-**Source pointers.** [Scientific overview](../science/README.md) · [Model](../science/model.md) · [Span threshold](../science/threshold.md) · [Charge leakage](../science/clock_leakage.md) · [Phase alignment](../science/phase_alignment.md) · [Verification](../verification/README.md)
+**Source pointers.** [Mean energy](../science/mean_energy.md) · [Fixed budgets](../science/fixed_mean.md) · [Worked example](WORKED_EXAMPLE.md#half-a-gap-and-a-whole-gap) · [Verification](../verification/README.md#mean-energy)
