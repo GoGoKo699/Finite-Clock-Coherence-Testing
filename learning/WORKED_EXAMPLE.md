@@ -48,3 +48,15 @@ P_e(1,1;\sigma)=\frac12-\frac{\sqrt3}{16}e^{-\sigma^2/2}.
 ```
 
 As the relative phase becomes fully random the one-copy error becomes one half. In a large common-phase batch, the corresponding clock-free test still distinguishes coherent from independently dephased signals using interference within each fixed signal-charge sector. The [alignment theorem](../science/phase_alignment.md) shows that fixed Gaussian mismatch destroys only the exponent improvement from the clock, not this baseline distinction.
+
+## Half a gap and a whole gap
+
+Use the aligned model with $`p=1/4`$ and put the physical ground at zero. At a mean budget of half a gap, at least half of the clock probability must occupy the ground. When the signal is also in its ground word the joint sector contains just one basis vector, so the conditional error is one half. This alone forces total error at least $`(3/4)^n/4`$.
+
+The [fixed-mean formula](../science/fixed_mean.md) gives $`\rho=1/3`$ and $`A=3/2`$. Half a gap gives $`m=0`$ and $`c=1/2`$, hence optimal error asymptotic to $`3(3/4)^n/8`$. A whole gap gives $`m=1`$, $`c=1`$ and $`H_1=27/4`$. The optimal error is now asymptotic to
+
+```math
+\frac{9}{2\sqrt{2n}}\left(\frac34\right)^n.
+```
+
+At one gap the ground probability can shrink as $`3/\sqrt{2n}`$ while the remaining probability sits at charge one. The clock must be in a pure superposition with the source phase. Both budgets give the same exponential rate, but their errors differ by a factor that grows with the batch size.

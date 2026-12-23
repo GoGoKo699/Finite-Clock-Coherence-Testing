@@ -1,6 +1,6 @@
 # Finite Clock Coherence Testing
 
-> Symmetric quantum discrimination of a coherent signal and its independently dephased counterpart using charge-conserving measurements and a bounded disposable clock.
+> Symmetric quantum discrimination of a coherent signal and its independently dephased counterpart using charge-conserving measurements and a disposable clock with a span, mean-energy or leakage constraint.
 
 ## Scientific account
 
@@ -10,6 +10,8 @@
 - [Threshold](science/threshold.md) — sublinear and superlinear clocks, and elementary strict converse at fixed linear clock span.
 - [Linear-span frontier](science/frontier.md) — finite-span convex program and limiting exponent.
 - [Bellman formula](science/bellman.md) — fixed point, grid limit, and sharp large-span deficit.
+- [Mean energy](science/mean_energy.md) — scalar dual formula, energy above a fixed ground and bias reversal under exact alignment.
+- [Fixed mean](science/fixed_mean.md) — integer thresholds, exact leading coefficient and a three-charge construction.
 - [Charge-leakage frontier](science/clock_leakage.md) — sharp leakage exponent, pure coherent-tail construction, and contrast with variance, entropy of asymmetry, energy stock and classical lotteries.
 - [Relative-phase alignment threshold](science/phase_alignment.md) — hidden Gaussian relative offset per batch: necessary and sufficient alignment scaling, all-clock collapse, critical deficit, and a charge-sector subspace construction.
 - [Related work](references/RELATED_WORK.md) — what earlier work establishes and the contribution here.

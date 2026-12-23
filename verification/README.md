@@ -6,10 +6,11 @@ Run from the repository root using Python 3.12.
 python -m pip install -r verification/requirements.txt
 OPENBLAS_NUM_THREADS=1 python verification/verify.py --output verification/results.json
 OPENBLAS_NUM_THREADS=1 python verification/verify_clock_leakage.py --output verification/leakage_results.json
+OPENBLAS_NUM_THREADS=1 python verification/verify_mean_energy.py --output verification/mean_energy_results.json
 OPENBLAS_NUM_THREADS=1 python verification/verify_phase_alignment.py --output verification/phase_alignment_results.json
 ```
 
-The scripts exit with an error if a check fails. Without `--output`, each prints its JSON report. The seed, numerical results and package versions of the original checks are recorded in [results.json](results.json); the additional checks have separate [leakage](leakage_results.json) and [relative-phase alignment](phase_alignment_results.json) reports. All scores are probabilities or rates per input signal using natural logarithms.
+The scripts exit with an error if a check fails. Without `--output`, each prints its JSON report. The seed, numerical results and package versions of the original checks are recorded in [results.json](results.json); the additional checks have separate [mean energy](mean_energy_results.json), [leakage](leakage_results.json) and [relative-phase alignment](phase_alignment_results.json) reports. All scores are probabilities or rates per input signal using natural logarithms.
 
 ## Finite receivers
 
@@ -66,3 +67,17 @@ At bias 1/4 the clock-free and aligned ideal rates are about 0.287682 and 0.4700
 | 10 | 0.417602 | 0.418306 |
 
 The finite witness bound can exceed the limiting perfectly aligned rate because finite constant factors contribute to the negative logarithm per signal. The [alignment theorem](../science/phase_alignment.md) proves the strict deficit for every positive limiting critical variance, the clock-free collapse for larger variance, and the attaining finite-span construction when the variance is smaller than inverse batch size. The numerical calculations check the finite formulas rather than determining the exact critical exponent.
+
+## Mean energy
+
+The [mean-energy verifier](verify_mean_energy.py) compares explicit word-sector matrices against a log-domain binomial calculation in 64 cases. It checks the moment converse below half bias and the sector eigenvalue bounds on both sides. Twelve comparisons between the [scalar formula](../science/mean_energy.md#a-scalar-formula) and the original Bellman grid at spacing 0.01 differ by less than 0.00025. This includes lattice error. For bias 3/4 the script separately sums the geometric tail beyond sector $`n`$ by a geometric series and checks the finite upper bound.
+
+The [report](mean_energy_results.json) also brackets the optimal receiver's error **for each constructed clock**, using the maximum conditional word probability for the lower bound and projection for the upper bound. At bias 1/4 and 16,384 signals, dividing by $`(3/4)^n n^{-\lfloor E\rfloor/2}`$ gives the following numerical intervals, rounded outward.
+
+| Mean cap | Lower | Upper | Limiting coefficient |
+| ---: | ---: | ---: | ---: |
+| 0.5 | 0.37505 | 0.37507 | 0.37500 |
+| 1 | 3.07791 | 3.08884 | 3.18198 |
+| 2.5 | 4.77111 | 4.77130 | 4.77297 |
+
+The finite checks use floating-point arithmetic. Optimality across arbitrary clock states and convergence to the displayed coefficients follow from the [fixed-budget proof](../science/fixed_mean.md).
